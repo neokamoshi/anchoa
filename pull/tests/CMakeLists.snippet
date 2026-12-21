@@ -1,0 +1,10 @@
+# test/CMakeLists.txt — register the suite (Foundation group, like script_tests)
+boost::test(Foundation script_tests)
++boost::test(Foundation anchoa_tests)
+
+# vectors consumed by test/anchoa_tests.cpp (copy pull/vectors/ into test/data/)
+#   test/data/anchoa_anchor_w0.hex ... anchoa_anchor_w3.hex
+#   test/data/anchoa_anchorsig_w0.hex ... anchoa_anchorsig_w3.hex
+#   test/data/anchor_funding_synthetic.hex
+#   test/data/anchor_spending.hex
+file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/../pull/vectors DESTINATION ${CMAKE_CURRENT_BINARY_DIR}/data)

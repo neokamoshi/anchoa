@@ -1,0 +1,17 @@
+{
+ "sigma": "C0FFEE1234ABCD56789EF01234ABCD56789EF01234ABCD56789EF01234ABCDEF",
+ "network": "signet",
+ "ids": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "wif": "cSDaAMB6NG7g9WUNtZMozbZaLivEWuRoxgRGgmbSB1hiFDUqv4xu",
+ "pubkey": "03759806f0586c08d2e7c33b7c78fe4db9c961d042715a130b2416820afd32ee13",
+ "address_bech32": "tb1qlmlhvdaqspjkwqlcvyn0fculj7zm2qjxwvx6rz",
+ "address_legacy": "tb1qlmlhvdaqspjkwqlcvyn0fculj7zm2qjxwvx6rz",
+ "created": "2026-12-20T21:49:45",
+ "hash160": "feff7637a080656703f86126f4e39f9785b50246",
+ "wallet_file_note": "key shared with node/signet_key.json (signet)"
+}

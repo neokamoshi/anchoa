@@ -1,0 +1,101 @@
+From: ANCHOA contributors
+Subject: [PATCH 1/3] script: classify ANCHOA beacon anchor scripts
+
+Teach Solver() the ANCHOA anchor shape: a beacon-tagged bare legacy script
+that is spent without any signature.  Pure syntax, no evaluation.
+
+ src/script/solver.h   |  3 +-
+ src/script/solver.cpp | 51 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 53 insertions(+), 1 deletion(-)
+
+--- a/src/script/solver.h
++++ b/src/script/solver.h
+@@ enum class TxoutType {
+     NONSTANDARD,
+     // 'standard' transaction types:
+     ANCHOR, //!< anyone can spend script
++    ANCHOA_ANCHOR, //!< ANCHOA beacon anchor: bare script, signature-free spend
+     PUBKEY,
+     PUBKEYHASH,
+     SCRIPTHASH,
+@@ constexpr bool IsPushdataOp(opcodetype opcode)
+--- /dev/null
++++ b/src/script/solver.cpp (hunk: GetTxnOutputType)
+@@ std::string GetTxnOutputType(TxoutType t)
+ {
+     switch (t) {
+     case TxoutType::NONSTANDARD: return "nonstandard";
+     case TxoutType::PUBKEY: return "pubkey";
+     case TxoutType::PUBKEYHASH: return "pubkeyhash";
+     case TxoutType::SCRIPTHASH: return "scripthash";
+     case TxoutType::MULTISIG: return "multisig";
+     case TxoutType::NULL_DATA: return "nulldata";
+     case TxoutType::ANCHOR: return "anchor";
++    case TxoutType::ANCHOA_ANCHOR: return "anchoa_anchor";
+     case TxoutType::WITNESS_V0_KEYHASH: return "witness_v0_keyhash";
+     case TxoutType::WITNESS_V0_SCRIPTHASH: return "witness_v0_scripthash";
+     case TxoutType::WITNESS_V1_TAPROOT: return "witness_v1_taproot";
+     case TxoutType::WITNESS_UNKNOWN: return "witness_unknown";
+     } // no default case, so the compiler can warn about missing cases
+     AssertUnreachable();
+ }
+--- a/src/script/solver.cpp (hunk: matcher + Solver)
++++ b/src/script/solver.cpp
+@@ namespace {
++// ANCHOA anchor constants (spec/ANCHOA_ANCHOR.md, section 1).
++constexpr uint32_t ANCHOA_M{35'791'291};        // 1 + 2*3^2*5*17*149*157
++constexpr uint32_t ANCHOA_DELTA{11'958'875};    // n_secp256k1 mod m
++constexpr uint32_t ANCHOA_TARGET{1'085'697'605};// DELTA + 30*m
++constexpr unsigned int ANCHOA_BEACON_SIZE{7};   // "ANCHOA1"
++constexpr unsigned int ANCHOA_CONST_SIZE{12};   // m || DELTA || TARGET, 4-byte LE
++
++/**
++ * ANCHOA anchor: <"ANCHOA1"><m><DELTA><TARGET> <packed table> <3 ladders>
++ *             <fingerprint checks> <8> OP_CHECKSEQUENCEVERIFY OP_1
++ *
++ * Cheap and unambiguous: beacon push, 12-byte constant push with the current
++ * protocol constants, and the OP_CHECKSEQUENCEVERIFY/OP_1 tail.  A change of
++ * m simply stops matching old anchors.  vSolutions stays empty - there is
++ * nothing to solve for (no pubkey, no hash, no redeem script).
++ */
++bool MatchAnchoaAnchor(const CScript& scriptPubKey)
++{
++    if (scriptPubKey.size() <= 2 ||
++        scriptPubKey[scriptPubKey.size() - 1] != OP_1 ||
++        scriptPubKey[scriptPubKey.size() - 2] != OP_CHECKSEQUENCEVERIFY) {
++        return false;
++    }
++    CScript::const_iterator pc = scriptPubKey.begin();
++    opcodetype op;
++    std::vector<unsigned char> data;
++    if (!scriptPubKey.GetOp(pc, op, data) || data.size() != ANCHOA_BEACON_SIZE) {
++        return false;
++    }
++    static const char BEACON[ANCHOA_BEACON_SIZE]{'A','N','C','H','O','A','1'};
++    if (!std::equal(data.begin(), data.end(), BEACON)) {
++        return false;
++    }
++    if (!scriptPubKey.GetOp(pc, op, data) || data.size() != ANCHOA_CONST_SIZE) {
++        return false;
++    }
++    uint32_t m = ReadLE32(data.data() + 0);
++    uint32_t delta = ReadLE32(data.data() + 4);
++    uint32_t target = ReadLE32(data.data() + 8);
++    return m == ANCHOA_M && delta == ANCHOA_DELTA && target == ANCHOA_TARGET;
++}
++
+@@ TxoutType Solver(const CScript& scriptPubKey, std::vector<std::vector<unsigned char>>& vSolutionsRet)
+     if (MatchMultisig(scriptPubKey, required, keys)) {
+         vSolutionsRet.push_back({static_cast<unsigned char>(required)}); // safe as required is in range 1..20
+         vSolutionsRet.insert(vSolutionsRet.end(), keys.begin(), keys.end());
+         vSolutionsRet.push_back({static_cast<unsigned char>(keys.size())}); // safe as size is in range 1..20
+         return TxoutType::MULTISIG;
+     }
+ 
++    if (MatchAnchoaAnchor(scriptPubKey)) {
++        return TxoutType::ANCHOA_ANCHOR;
++    }
++
+     vSolutionsRet.clear();
+     return TxoutType::NONSTANDARD;
+ }

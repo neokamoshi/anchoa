@@ -1,0 +1,67 @@
+From: ANCHOA contributors
+Subject: [PATCH 2/3] policy: relay ANCHOA anchor outputs and accept them as inputs
+
+Anchor outputs are ~3.7 KB bare scripts with 0 sigops.  IsStandardTx() rejected
+them with reason="scriptpubkey" because Solver() classified them NONSTANDARD.
+Give them their own budget, and accept anchor prevouts on the input side -
+otherwise an anchor could be created but never spent by a standard tx.
+
+ src/policy/policy.h   |  8 ++++++++
+ src/policy/policy.cpp | 22 +++++++++++++++++++---
+ 2 files changed, 27 insertions(+), 3 deletions(-)
+
+--- a/src/policy/policy.h
++++ b/src/policy/policy.h
+@@ inline constexpr unsigned int MAX_STANDARD_SCRIPTSIG_SIZE{1650};
++/** Maximum size of one ANCHOA anchor scriptPubKey considered standard. */
++inline constexpr unsigned int MAX_ANCHOA_ANCHOR_SIZE{4096};
++/** Maximum number of ANCHOA anchor outputs in one standard transaction. */
++inline constexpr unsigned int MAX_ANCHOA_ANCHORS_PER_TX{8};
+--- a/src/policy/policy.cpp
++++ b/src/policy/policy.cpp
+@@ bool IsStandardTx(const CTransaction& tx, const std::optional<unsigned>& max_datacarrier_bytes,
+                   bool permit_bare_multisig, const CFeeRate& dust_relay_fee, std::string& reason)
+ {
+@@     unsigned int datacarrier_bytes_left = max_datacarrier_bytes.value_or(0);
++    unsigned int anchor_outputs_left = MAX_ANCHOA_ANCHORS_PER_TX;
++    unsigned int anchor_outputs_seen = 0;
+     TxoutType whichType;
+     for (const CTxOut& txout : tx.vout) {
+         if (!::IsStandard(txout.scriptPubKey, whichType)) {
+             reason = "scriptpubkey";
+             return false;
+         }
+ 
+         if (whichType == TxoutType::NULL_DATA) {
+             unsigned int size = txout.scriptPubKey.size();
+             if (size > datacarrier_bytes_left) {
+                 reason = "datacarrier";
+                 return false;
+             }
+             datacarrier_bytes_left -= size;
+-        } else if ((whichType == TxoutType::MULTISIG) && (!permit_bare_multisig)) {
++        } else if (whichType == TxoutType::ANCHOA_ANCHOR) {
++            if (txout.scriptPubKey.size() > MAX_ANCHOA_ANCHOR_SIZE) {
++                reason = "anchor-script-size";
++                return false;
++            }
++            ++anchor_outputs_seen;
++            if (anchor_outputs_seen > MAX_ANCHOA_ANCHORS_PER_TX) {
++                reason = "anchor-count";
++                return false;
++            }
++        } else if ((whichType == TxoutType::MULTISIG) && (!permit_bare_multisig)) {
+             reason = "bare-multisig";
+             return false;
+         }
+     }
+@@ ConnectTx / ContextualCheckTransaction: input side
+         TxoutType whichType = Solver(prev.scriptPubKey, vSolutions);
+-        if (whichType == TxoutType::NONSTANDARD) {
++        if (whichType == TxoutType::NONSTANDARD) {
+             state.Invalid(TxValidationResult::TX_INPUTS_NOT_STANDARD, "bad-txns-nonstandard-inputs", strprintf("input %u script unknown", i));
+             return state;
++        } else if (whichType == TxoutType::ANCHOA_ANCHOR) {
++            // ANCHOA anchors are spent by pushing (wid, r, s, z); nothing to check here
++            // beyond the fact that the prevout is a recognised anchor script.
+         } else if (whichType == TxoutType::WITNESS_UNKNOWN) {

@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+build/
+wallet/linux/wallet.local.json
+node/data/
+node/data_rt/
+*.log
+.idea/
+.gradle/
+local.properties

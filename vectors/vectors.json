@@ -1,0 +1,428 @@
+{
+ "protocol": "ANCHOA",
+ "version": 1,
+ "network": "signet",
+ "address": "tb1qlmlhvdaqspjkwqlcvyn0fculj7zm2qjxwvx6rz",
+ "parameters": {
+  "m": 35791291,
+  "delta": 11958875,
+  "target": 1085697605,
+  "n_items": 256,
+  "levels": 32,
+  "cores": 8,
+  "core_base": 9,
+  "k_selected": 20,
+  "seal_q": 30,
+  "csv_anchor": 8,
+  "beacon": "414e43484f4131",
+  "table_chunk": 512,
+  "num_bytes": 4,
+  "max_opcodes": 201,
+  "max_script_size": 10000
+ },
+ "wallets": [
+  {
+   "wid": 0,
+   "script_bytes": 3669,
+   "script_sha256": "3cc6dd44567bd8598d648d0e144307b2a08f4846c42abf400d3ff43994f66325",
+   "opcodes": 199,
+   "pushes": 71,
+   "r": 379640989,
+   "s": 402585597,
+   "z": 303471019,
+   "subset": [
+    22,
+    25,
+    27,
+    54,
+    55,
+    99,
+    102,
+    112,
+    117,
+    118,
+    121,
+    177,
+    181,
+    193,
+    194,
+    197,
+    201,
+    231,
+    239,
+    255
+   ],
+   "seal": {
+    "t": 0,
+    "anchor": [
+     231,
+     121,
+     196,
+     194,
+     27,
+     239,
+     54,
+     181,
+     22,
+     112,
+     201,
+     99,
+     193,
+     197,
+     89,
+     55,
+     25,
+     177,
+     102,
+     255
+    ],
+    "kind": "2swap",
+    "out": [
+     196,
+     89
+    ],
+    "in": [
+     117,
+     118
+    ]
+   },
+   "scriptsig": "00049ddca01604fdf7fe1704ab991612",
+   "script_hex_file": "script_w0.hex",
+   "script_asm_file": "script_w0.asm"
+  },
+  {
+   "wid": 1,
+   "script_bytes": 3673,
+   "script_sha256": "b91d92ebbb72ca9cdc69f50c54492e93473c4e1d67eb2f0295806f4b0731e145",
+   "opcodes": 199,
+   "pushes": 71,
+   "r": 359505054,
+   "s": 413908056,
+   "z": 312284495,
+   "subset": [
+    5,
+    7,
+    17,
+    69,
+    70,
+    92,
+    107,
+    108,
+    141,
+    148,
+    149,
+    155,
+    187,
+    190,
+    198,
+    199,
+    203,
+    221,
+    233,
+    246
+   ],
+   "seal": {
+    "t": 68,
+    "anchor": [
+     221,
+     17,
+     187,
+     108,
+     5,
+     70,
+     198,
+     155,
+     253,
+     190,
+     65,
+     199,
+     141,
+     107,
+     233,
+     69,
+     149,
+     7,
+     246,
+     92
+    ],
+    "kind": "2swap",
+    "out": [
+     253,
+     65
+    ],
+    "in": [
+     203,
+     148
+    ]
+   },
+   "scriptsig": "51049e9c6d150458bcab18044f159d12",
+   "script_hex_file": "script_w1.hex",
+   "script_asm_file": "script_w1.asm"
+  },
+  {
+   "wid": 2,
+   "script_bytes": 3666,
+   "script_sha256": "7539c9c16bb6cd95d21b0aa8a140a2f41a2d395fd7dcb77950cf2516c918c26e",
+   "opcodes": 199,
+   "pushes": 71,
+   "r": 416106881,
+   "s": 347557684,
+   "z": 322033040,
+   "subset": [
+    13,
+    24,
+    41,
+    55,
+    57,
+    59,
+    80,
+    86,
+    117,
+    129,
+    132,
+    139,
+    145,
+    156,
+    160,
+    165,
+    167,
+    236,
+    238,
+    241
+   ],
+   "seal": {
+    "t": 79,
+    "anchor": [
+     236,
+     80,
+     117,
+     165,
+     85,
+     59,
+     44,
+     145,
+     129,
+     55,
+     41,
+     238,
+     132,
+     139,
+     13,
+     241,
+     167,
+     57,
+     24,
+     156
+    ],
+    "kind": "2swap",
+    "out": [
+     85,
+     44
+    ],
+    "in": [
+     160,
+     86
+    ]
+   },
+   "scriptsig": "52048149cd1804344fb7140490d53113",
+   "script_hex_file": "script_w2.hex",
+   "script_asm_file": "script_w2.asm"
+  },
+  {
+   "wid": 3,
+   "script_bytes": 3672,
+   "script_sha256": "8d10e68a64c8912b737977fe928768041aaa515942d89d213407836d478f2dc4",
+   "opcodes": 199,
+   "pushes": 71,
+   "r": 318471062,
+   "s": 344109892,
+   "z": 423116651,
+   "subset": [
+    15,
+    18,
+    35,
+    45,
+    51,
+    60,
+    67,
+    69,
+    77,
+    79,
+    92,
+    95,
+    135,
+    137,
+    154,
+    165,
+    178,
+    210,
+    226,
+    230
+   ],
+   "seal": {
+    "t": 9,
+    "anchor": [
+     69,
+     51,
+     95,
+     15,
+     235,
+     154,
+     210,
+     79,
+     226,
+     45,
+     77,
+     67,
+     135,
+     92,
+     206,
+     165,
+     230,
+     60,
+     178,
+     137
+    ],
+    "kind": "2swap",
+    "out": [
+     206,
+     235
+    ],
+    "in": [
+     35,
+     18
+    ]
+   },
+   "scriptsig": "5304967bfb120444b38214046b3f3819",
+   "script_hex_file": "script_w3.hex",
+   "script_asm_file": "script_w3.asm"
+  }
+ ],
+ "transactions": {
+  "funding_synthetic": {
+   "txid": "aa261c27f0b23482a1f04a058a37da39305ed9c9afe3a4e224bdec0b35ca8a34",
+   "size": 14796,
+   "parent_txid": "0000000000000000000000000000000000000000000000000000000000000000",
+   "anchor_outputs": [
+    {
+     "n": 0,
+     "satoshis": 100000,
+     "script_bytes": 3669
+    },
+    {
+     "n": 1,
+     "satoshis": 100000,
+     "script_bytes": 3673
+    },
+    {
+     "n": 2,
+     "satoshis": 100000,
+     "script_bytes": 3666
+    },
+    {
+     "n": 3,
+     "satoshis": 100000,
+     "script_bytes": 3672
+    }
+   ],
+   "annex": "6a414e43484f4131bb212202",
+   "hex_file": "funding_synthetic.hex"
+  },
+  "spending": {
+   "txid": "805e71889ecf366ff9c2c2b2895d689fbe557852f40b12f12c782b21738540d9",
+   "size": 290,
+   "inputs": 4,
+   "sigops": 0,
+   "signature_free": true,
+   "hex_file": "spending.hex",
+   "fee_sat": 2000
+  }
+ },
+ "local_chain": {
+  "chain": "regtest",
+  "core": "bitcoin-core 27.1",
+  "address": "bcrt1qwdjpr2fv0wewttt5utyhcl8f7kpupngrnf7um6",
+  "sigma_mod_m": 10058935,
+  "wallets": [
+   {
+    "wid": 0,
+    "r": 379640989,
+    "s": 402585597,
+    "z": 303471019,
+    "script_bytes": 3669,
+    "opcodes": 199,
+    "scriptsig": "00049ddca01604fdf7fe1704ab991612",
+    "vm": true
+   },
+   {
+    "wid": 1,
+    "r": 359505054,
+    "s": 413908056,
+    "z": 312284495,
+    "script_bytes": 3673,
+    "opcodes": 199,
+    "scriptsig": "51049e9c6d150458bcab18044f159d12",
+    "vm": true
+   },
+   {
+    "wid": 2,
+    "r": 416106881,
+    "s": 347557684,
+    "z": 322033040,
+    "script_bytes": 3666,
+    "opcodes": 199,
+    "scriptsig": "52048149cd1804344fb7140490d53113",
+    "vm": true
+   },
+   {
+    "wid": 3,
+    "r": 318471062,
+    "s": 344109892,
+    "z": 423116651,
+    "script_bytes": 3672,
+    "opcodes": 199,
+    "scriptsig": "5304967bfb120444b38214046b3f3819",
+    "vm": true
+   }
+  ],
+  "funding_txid": "f224c6a77ce28404bc6737deb8ab840c9dd004262ab33d3cde71bf9fe13f7374",
+  "funding_block": 587,
+  "funding_block_hash": "199f16a07271334774807c849baa5d32ec66b152e26b9c4232c54536fb7fae8c",
+  "funding_size": 14915,
+  "our_change_script": "0014feff7637a080656703f86126f4e39f9785b50246",
+  "funding_vout_scripts": [
+   3669,
+   3673,
+   3666,
+   3672,
+   22
+  ],
+  "spending_txid": "0cf83f251bf9cef4fd96d0df12bf61b5dd66f0616869add1254ffa096fba0520",
+  "spending_block": 621,
+  "spending_block_hash": "10fbb830c9f615e3a30f99325f93837d52d9073dfec3c8ee7e2ec3a260399596",
+  "spending_size": 290,
+  "mempool_accept": {
+   "txid": "0cf83f251bf9cef4fd96d0df12bf61b5dd66f0616869add1254ffa096fba0520",
+   "wtxid": "0cf83f251bf9cef4fd96d0df12bf61b5dd66f0616869add1254ffa096fba0520",
+   "allowed": true,
+   "vsize": 290,
+   "fees": {
+    "base": 2e-05,
+    "effective-feerate": 6.896e-05,
+    "effective-includes": [
+     "0cf83f251bf9cef4fd96d0df12bf61b5dd66f0616869add1254ffa096fba0520"
+    ]
+   }
+  },
+  "inputs": [
+   {
+    "txid": "25f1038a1fa331af09827f4aafa90a9dbe7edf607df7282091d1abebf1920a99",
+    "vout": 0,
+    "sats": 5000017642
+   }
+  ],
+  "coinbase_height": 586,
+  "fee_sat": 15306,
+  "fee_sat_spending": 2000
+ }
+}

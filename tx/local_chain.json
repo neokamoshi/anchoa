@@ -1,0 +1,87 @@
+{
+ "chain": "regtest",
+ "core": "bitcoin-core 27.1",
+ "address": "bcrt1qwdjpr2fv0wewttt5utyhcl8f7kpupngrnf7um6",
+ "sigma_mod_m": 10058935,
+ "wallets": [
+  {
+   "wid": 0,
+   "r": 379640989,
+   "s": 402585597,
+   "z": 303471019,
+   "script_bytes": 3669,
+   "opcodes": 199,
+   "scriptsig": "00049ddca01604fdf7fe1704ab991612",
+   "vm": true
+  },
+  {
+   "wid": 1,
+   "r": 359505054,
+   "s": 413908056,
+   "z": 312284495,
+   "script_bytes": 3673,
+   "opcodes": 199,
+   "scriptsig": "51049e9c6d150458bcab18044f159d12",
+   "vm": true
+  },
+  {
+   "wid": 2,
+   "r": 416106881,
+   "s": 347557684,
+   "z": 322033040,
+   "script_bytes": 3666,
+   "opcodes": 199,
+   "scriptsig": "52048149cd1804344fb7140490d53113",
+   "vm": true
+  },
+  {
+   "wid": 3,
+   "r": 318471062,
+   "s": 344109892,
+   "z": 423116651,
+   "script_bytes": 3672,
+   "opcodes": 199,
+   "scriptsig": "5304967bfb120444b38214046b3f3819",
+   "vm": true
+  }
+ ],
+ "funding_txid": "f224c6a77ce28404bc6737deb8ab840c9dd004262ab33d3cde71bf9fe13f7374",
+ "funding_block": 587,
+ "funding_block_hash": "199f16a07271334774807c849baa5d32ec66b152e26b9c4232c54536fb7fae8c",
+ "funding_size": 14915,
+ "our_change_script": "0014feff7637a080656703f86126f4e39f9785b50246",
+ "funding_vout_scripts": [
+  3669,
+  3673,
+  3666,
+  3672,
+  22
+ ],
+ "spending_txid": "0cf83f251bf9cef4fd96d0df12bf61b5dd66f0616869add1254ffa096fba0520",
+ "spending_block": 621,
+ "spending_block_hash": "10fbb830c9f615e3a30f99325f93837d52d9073dfec3c8ee7e2ec3a260399596",
+ "spending_size": 290,
+ "mempool_accept": {
+  "txid": "0cf83f251bf9cef4fd96d0df12bf61b5dd66f0616869add1254ffa096fba0520",
+  "wtxid": "0cf83f251bf9cef4fd96d0df12bf61b5dd66f0616869add1254ffa096fba0520",
+  "allowed": true,
+  "vsize": 290,
+  "fees": {
+   "base": 2e-05,
+   "effective-feerate": 6.896e-05,
+   "effective-includes": [
+    "0cf83f251bf9cef4fd96d0df12bf61b5dd66f0616869add1254ffa096fba0520"
+   ]
+  }
+ },
+ "inputs": [
+  {
+   "txid": "25f1038a1fa331af09827f4aafa90a9dbe7edf607df7282091d1abebf1920a99",
+   "vout": 0,
+   "sats": 5000017642
+  }
+ ],
+ "coinbase_height": 586,
+ "fee_sat": 15306,
+ "fee_sat_spending": 2000
+}

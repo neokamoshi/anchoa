@@ -1,0 +1,45 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install bitcoinlib
+      - name: VM tests
+        run: python3 tools/vmtest.py
+      - name: emitter + scanner
+        run: |
+          python3 tools/scriptgen.py
+          python3 tools/txbuild.py
+          python3 tools/scanner.py
+      - name: desktop wallet
+        run: python3 wallet/linux/anchoa.py selftest
+  kotlin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - name: kotlinc
+        run: |
+          curl -sSL -o kc.zip https://github.com/JetBrains/kotlin/releases/download/v2.1.0/kotlin-compiler-2.1.0.zip
+          unzip -q kc.zip -d $HOME/kotlinc
+          curl -sSL -o org.json.jar https://repo1.maven.org/maven2/org/json/json/20240303/json-20240303.jar
+      - name: core tests
+        run: |
+          $HOME/kotlinc/kotlinc/bin/kotlinc -jvm-target 17 -cp org.json.jar -d /tmp/kout \
+            wallet/android/app/src/main/java/org/anchoa/wallet/*.kt \
+            wallet/android/app/src/test/java/org/anchoa/wallet/AnchoaCoreTest.kt
+          java -cp "/tmp/kout:org.json.jar:$HOME/kotlinc/kotlinc/lib/kotlin-stdlib.jar" \
+            org.anchoa.wallet.AnchoaCoreTest
+  core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bitcoin Core 27.x validates the anchors
+        run: |
+          sudo apt-get update && sudo apt-get install -y bitcoind || true
+          python3 tools/local_chain.py

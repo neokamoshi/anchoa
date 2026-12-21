@@ -1,0 +1,200 @@
+{
+ "params": {
+  "m": 35791291,
+  "m_minus_1": {
+   "2": 1,
+   "3": 2,
+   "5": 1,
+   "17": 1,
+   "149": 1,
+   "157": 1
+  },
+  "n_items": 256,
+  "k_sel": 20,
+  "delta": 11958875,
+  "seal_q": 30,
+  "fingerprint_target": 1085697605,
+  "sigma_mod_m": 10058935
+ },
+ "A_seal_sweep": [
+  {
+   "wid": 0,
+   "seconds": 0.0015040700091049075,
+   "sweep_t": 0,
+   "kind": "2swap"
+  },
+  {
+   "wid": 1,
+   "seconds": 0.0919606469979044,
+   "sweep_t": 68,
+   "kind": "2swap"
+  },
+  {
+   "wid": 2,
+   "seconds": 0.10553952999180183,
+   "sweep_t": 79,
+   "kind": "2swap"
+  },
+  {
+   "wid": 3,
+   "seconds": 0.012865472002886236,
+   "sweep_t": 9,
+   "kind": "2swap"
+  },
+  {
+   "wid": 4,
+   "seconds": 0.11543796601472422,
+   "sweep_t": 86,
+   "kind": "2swap"
+  },
+  {
+   "wid": 5,
+   "seconds": 0.0715001070057042,
+   "sweep_t": 53,
+   "kind": "2swap"
+  },
+  {
+   "wid": 6,
+   "seconds": 0.04012279000016861,
+   "sweep_t": 29,
+   "kind": "2swap"
+  },
+  {
+   "wid": 7,
+   "seconds": 0.023362695006653666,
+   "sweep_t": 17,
+   "kind": "2swap"
+  },
+  {
+   "wid": 8,
+   "seconds": 0.01748094501090236,
+   "sweep_t": 12,
+   "kind": "2swap"
+  },
+  {
+   "wid": 9,
+   "seconds": 0.05361820000689477,
+   "sweep_t": 40,
+   "kind": "2swap"
+  },
+  {
+   "wid": 10,
+   "seconds": 0.018060436006635427,
+   "sweep_t": 13,
+   "kind": "2swap"
+  },
+  {
+   "wid": 11,
+   "seconds": 0.06599883802118711,
+   "sweep_t": 49,
+   "kind": "2swap"
+  }
+ ],
+ "B_sampling": {
+  "trials": 200000,
+  "hits": 0,
+  "seconds": 0.7663204960117582,
+  "measured_hit_prob": 0.0,
+  "expected_hit_prob": 0.011332073974320327,
+  "implied_samples_to_hit_2exp": null,
+  "model_target_space_bits": 88.24509990546349
+ },
+ "C_schroeppel_shamir": [
+  {
+   "n": 32,
+   "k": 12,
+   "steps": 128,
+   "seconds": 4.1647988837212324e-05,
+   "found": true,
+   "rate_steps_per_sec": 3073377.696587175
+  },
+  {
+   "n": 48,
+   "k": 16,
+   "steps": 512,
+   "seconds": 0.00018272100714966655,
+   "found": true,
+   "rate_steps_per_sec": 2802086.131128981
+  },
+  {
+   "n": 64,
+   "k": 20,
+   "steps": 2048,
+   "seconds": 0.0008630109950900078,
+   "found": true,
+   "rate_steps_per_sec": 2373086.799185454
+  }
+ ],
+ "D_lll": [
+  {
+   "n": 16,
+   "dim": 20,
+   "det_bits": 75.27931574172706,
+   "lll_seconds": 1.5329519509978127,
+   "found_01_solution": false,
+   "hit": null,
+   "shortest_norm_bits": 36.1403431345179
+  },
+  {
+   "n": 24,
+   "dim": 28,
+   "det_bits": 75.27931574172706,
+   "lll_seconds": 8.672697350993985,
+   "found_01_solution": false,
+   "hit": null,
+   "shortest_norm_bits": 36.1403431345179
+  },
+  {
+   "n": 32,
+   "dim": 36,
+   "det_bits": 75.27931574172706,
+   "lll_seconds": 30.958232259989018,
+   "found_01_solution": false,
+   "hit": null,
+   "shortest_norm_bits": 36.1403431345179
+  },
+  {
+   "n": 40,
+   "dim": 44,
+   "det_bits": 75.27931574172706,
+   "lll_seconds": 89.09810768798343,
+   "found_01_solution": false,
+   "hit": null,
+   "shortest_norm_bits": 36.1403431345179
+  }
+ ],
+ "E_analytic_n256_k20": {
+  "n_items": 256,
+  "k_selected": 20,
+  "modulus": 35791291,
+  "candidate_space_bits": 97.82359428838203,
+  "target_space_bits": 88.24509990546349,
+  "expected_solutions": 9.578494382918535,
+  "sampling_2exp": 88.24509990546349,
+  "dp_n_times_targets_2exp": 96.24509990546349,
+  "schroeppel_shamir_2exp": 128.0,
+  "hj_2010_2exp": 86.272,
+  "wagner_generalized_2exp": 64.0,
+  "grover_on_candidates_2exp": 48.91179714419101,
+  "grover_on_all_subsets_2exp": 128.0,
+  "shor": "n/a - no DLP/lattice in the security path",
+  "lll_density_n_over_logmod": 10.202005589887428
+ },
+ "E_analytic_n64_k20": {
+  "n_items": 64,
+  "k_selected": 20,
+  "modulus": 35791291,
+  "candidate_space_bits": 54.123154395903065,
+  "target_space_bits": 88.24509990546349,
+  "expected_solutions": -34.121945509560426,
+  "sampling_2exp": 88.24509990546349,
+  "dp_n_times_targets_2exp": 94.24509990546349,
+  "schroeppel_shamir_2exp": 32.0,
+  "hj_2010_2exp": 21.568,
+  "wagner_generalized_2exp": 16.0,
+  "grover_on_candidates_2exp": 27.061577197951532,
+  "grover_on_all_subsets_2exp": 32.0,
+  "shor": "n/a - no DLP/lattice in the security path",
+  "lll_density_n_over_logmod": 2.550501397471857
+ }
+}

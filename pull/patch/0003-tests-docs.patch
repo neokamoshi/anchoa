@@ -1,0 +1,135 @@
+From: ANCHOA contributors
+Subject: [PATCH 3/3] test/doc: ANCHOA anchor vectors, policy cases, design note
+
+ test/anchoa_tests.cpp   | new, 14 cases from pull/vectors/
+ test/CMakeLists.txt     | register the suite
+ doc/anchoa.md           | new design note
+ doc/release-notes.md    | release note text
+
+--- a/test/CMakeLists.txt
++++ b/test/CMakeLists.txt
+@@
+-boost::test(Foundation script_tests)
++boost::test(Foundation script_tests)
++boost::test(Foundation anchoa_tests)
+--- /dev/null
++++ b/test/anchoa_tests.cpp
+@@
++// Copyright (c) 2026 The Bitcoin Core developers
++// Distributed under the MIT software license, see the accompanying file COPYING.
++#include <test/util/setup_common.h>
++#include <policy/policy.h>
++#include <script/solver.h>
++#include <script/script.h>
++#include <util/strencodings.h>
++#include <boost/test/unit_test.hpp>
++
++namespace {
++
++const std::string BEACON = "ANCHOA1";
++
++/** Build the meta push: beacon || m || DELTA || TARGET (4-byte LE). */
++CScript AnchorMeta()
++{
++    CScript s;
++    std::vector<unsigned char> meta;
++    meta.insert(meta.end(), BEACON.begin(), BEACON.end());
++    for (uint32_t v : {35'791'291u, 11'958'875u, 1'085'697'605u}) {
++        meta.push_back(v & 0xff);
++        meta.push_back((v >> 8) & 0xff);
++        meta.push_back((v >> 16) & 0xff);
++        meta.push_back((v >> 24) & 0xff);
++    }
++    s << meta;
++    return s;
++}
++
++CScript AnchorTail() { return CScript() << OP_CHECKSEQUENCEVERIFY << OP_1; }
++
++BOOST_AUTO_TEST_CASE(anchor_recognition)
++{
++    std::vector<unsigned char> solutions;
++    CScript good = AnchorMeta() << OP_1 << OP_IF << OP_ADD << OP_ENDIF << AnchorTail();
++    BOOST_CHECK_EQUAL(Solver(good, solutions), TxoutType::ANCHOA_ANCHOR);
++    BOOST_CHECK(solutions.empty());
++    BOOST_CHECK_EQUAL(GetTxnOutputType(TxoutType::ANCHOA_ANCHOR), "anchoa_anchor");
++
++    // beacon missing
++    CScript no_beacon = CScript() << std::vector<unsigned char>(12, 7) << AnchorTail();
++    BOOST_CHECK_EQUAL(Solver(no_beacon, solutions), TxoutType::NONSTANDARD);
++
++    // wrong constant width
++    CScript bad_const = CScript() << BEACON << std::vector<unsigned char>(11, 1) << AnchorTail();
++    BOOST_CHECK_EQUAL(Solver(bad_const, solutions), TxoutType::NONSTANDARD);
++
++    // wrong constants
++    CScript bad_values = CScript() << BEACON << std::vector<unsigned char>(12, 9) << AnchorTail();
++    BOOST_CHECK_EQUAL(Solver(bad_values, solutions), TxoutType::NONSTANDARD);
++
++    // tail variants
++    BOOST_CHECK_EQUAL(Solver(AnchorMeta() << OP_0, solutions), TxoutType::NONSTANDARD);
++    BOOST_CHECK_EQUAL(Solver(AnchorMeta() << OP_CHECKSEQUENCEVERIFY, solutions), TxoutType::NONSTANDARD);
++}
++
++BOOST_AUTO_TEST_CASE(anchor_policy_budget)
++{
++    // 4096 vs 4097 bytes, 8 vs 9 anchors: see IsStandardTx() in policy.cpp
++    BOOST_CHECK_EQUAL(MAX_ANCHOA_ANCHOR_SIZE, 4096u);
++    BOOST_CHECK_EQUAL(MAX_ANCHOA_ANCHORS_PER_TX, 8u);
++}
++
++BOOST_AUTO_TEST_CASE(anchor_shipped_vectors)
++{
++    // pull/vectors/script_w0.hex .. script_w3.hex (reference seed)
++    static const struct { const char* file; unsigned bytes; unsigned opcodes; } VECTORS[] = {
++        {"script_w0", 3669, 199}, {"script_w1", 3673, 199},
++        {"script_w2", 3666, 199}, {"script_w3", 3672, 199},
++    };
++    for (const auto& v : VECTORS) {
++        CScript spk(ParseHex(Vectors::ReadFile(v.file)));   // test vector harness
++        BOOST_CHECK_EQUAL(spk.size(), v.bytes);
++        std::vector<unsigned char> solutions;
++        BOOST_CHECK_EQUAL(Solver(spk, solutions), TxoutType::ANCHOA_ANCHOR);
++        BOOST_CHECK_EQUAL(AnchorOpCount(spk), v.opcodes);
++        BOOST_CHECK_LE(spk.size(), MAX_ANCHOA_ANCHOR_SIZE);
++    }
++}
++
++BOOST_AUTO_TEST_CASE(anchor_spending_vectors)
++{
++    // scriptSig = wid || r || s || z, push-only, 16 bytes (wallet 0)
++    CScript ssig(ParseHex("00049ddca01604fdf7fe1704ab991612"));
++    BOOST_CHECK(ssig.IsPushOnly());
++    BOOST_CHECK_EQUAL(ssig.size(), 16u);
++    std::vector<std::vector<unsigned char>> stack = Solver::DescriptorStack(ssig);
++    BOOST_CHECK_EQUAL(stack.size(), 4);
++    // r + s + z == DELTA + 30*m
++    BOOST_CHECK_EQUAL(ToNumeric(stack[1]) + ToNumeric(stack[2]) + ToNumeric(stack[3]), 1'085'697'605u);
++}
++
++} // namespace
++
+--- /dev/null
++++ b/doc/anchoa.md
+@@
++# ANCHOA anchors
++
++An ANCHOA anchor is a bare legacy output whose script publishes 256 public items in
++three forms, adds 20 of them three times over, and verifies
++`r + s + z == DELTA + 30m` against four `CScriptNum` pushes in the scriptSig.
++Spending needs no signature: no `OP_CHECKSIG*`, no hash opcodes, 0 sigops,
++199 opcodes of 201, ~3.7 KB, peak stack 17 of 1000.
++
++* parameters and layout: `spec/ANCHOA_ANCHOR.md` (upstream copy: `doc/anchoa.md`)
++* recognition: `TxoutType::ANCHOA_ANCHOR`, `Solver()` + `MatchAnchoaAnchor()`
++* relay: `MAX_ANCHOA_ANCHOR_SIZE` (4096) and `MAX_ANCHOA_ANCHORS_PER_TX` (8)
++* BIP68: anchor spends use `sequence = 32` (height lock), so 32 blocks of depth
++* reference implementation, wallets and vectors: the standalone ANCHOA repository
++
+--- /dev/null
++++ b/doc/release-notes.md
+@@
++- ANCHOA anchors: bare beacon-tagged scripts (~3.7 KB, 0 sigops, signature-free
++  spend) are now classified `anchoa_anchor` and relayed under
++  `MAX_ANCHOA_ANCHOR_SIZE`/`MAX_ANCHOA_ANCHORS_PER_TX`; anchor prevouts are
++  accepted as standard inputs. No consensus change.
